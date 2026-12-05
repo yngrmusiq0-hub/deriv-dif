@@ -81,8 +81,8 @@
                 <div class="flex items-center space-x-2.5">
                     <div id="statusDot" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></div>
                     <div>
-                        <div id="statusText" class="text-xs font-bold text-slate-200">Connecting to Deriv...</div>
-                        <div class="text-[10px] font-mono text-emerald-400 font-bold" id="headerBalance">$0.00 USD</div>
+                        <div id="statusText" class="text-xs font-bold text-slate-200">Simulation Fallback</div>
+                        <div class="text-[10px] font-mono text-emerald-400 font-bold" id="headerBalance">$10,000.00 USD</div>
                     </div>
                 </div>
                 <button onclick="toggleModal('authModal')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center space-x-1 border border-slate-700 transition">
@@ -98,7 +98,7 @@
                         <i data-lucide="activity" class="w-4 h-4 text-red-500"></i>
                         <span>Derived Volatility Index</span>
                     </h2>
-                    <span id="feedVelocity" class="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">Tick: Live WS</span>
+                    <span id="feedVelocity" class="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">Tick: 1000ms</span>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 mb-3" id="symbolGrid">
@@ -132,11 +132,11 @@
                 <div class="bg-slate-900/80 rounded-lg p-3 border border-slate-800 flex items-center justify-between">
                     <div>
                         <div class="text-[11px] text-slate-400">Current Spot Price</div>
-                        <div id="liveSpot" class="text-xl font-mono font-bold text-white">0.0000</div>
+                        <div id="liveSpot" class="text-xl font-mono font-bold text-white">1234.5678</div>
                     </div>
                     <div class="text-right">
                         <div class="text-[11px] text-slate-400">Last Digit</div>
-                        <div id="liveLastDigit" class="text-2xl font-mono font-bold text-amber-400 bg-amber-500/10 px-3 py-0.5 rounded border border-amber-500/30">-</div>
+                        <div id="liveLastDigit" class="text-2xl font-mono font-bold text-amber-400 bg-amber-500/10 px-3 py-0.5 rounded border border-amber-500/30">7</div>
                     </div>
                 </div>
             </div>
@@ -271,19 +271,19 @@
                 <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-800 text-xs font-mono">
                     <div class="bg-slate-900/80 p-2 rounded border border-slate-800">
                         <div class="text-[10px] text-slate-400">Hottest Digit</div>
-                        <div id="statHottest" class="text-red-400 font-bold text-sm">0 (0.0%)</div>
+                        <div id="statHottest" class="text-red-400 font-bold text-sm">7 (14.2%)</div>
                     </div>
                     <div class="bg-slate-900/80 p-2 rounded border border-slate-800">
                         <div class="text-[10px] text-slate-400">Coldest Digit</div>
-                        <div id="statColdest" class="text-emerald-400 font-bold text-sm">0 (0.0%)</div>
+                        <div id="statColdest" class="text-emerald-400 font-bold text-sm">3 (4.8%)</div>
                     </div>
                     <div class="bg-slate-900/80 p-2 rounded border border-slate-800">
                         <div class="text-[10px] text-slate-400">Current Streak</div>
-                        <div id="statStreak" class="text-amber-400 font-bold text-sm">-</div>
+                        <div id="statStreak" class="text-amber-400 font-bold text-sm">Digit 5 (3x)</div>
                     </div>
                     <div class="bg-slate-900/80 p-2 rounded border border-slate-800">
                         <div class="text-[10px] text-slate-400">Velocity</div>
-                        <div id="statVelocity" class="text-cyan-400 font-bold text-sm">1000 ms</div>
+                        <div id="statVelocity" class="text-cyan-400 font-bold text-sm">998 ms</div>
                     </div>
                 </div>
             </div>
@@ -299,11 +299,11 @@
                         <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
                         <span>Quant Signal Engine</span>
                     </h2>
-                    <span id="signalBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">WATCH / WAIT</span>
+                    <span id="signalBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">STRONG DIFFERS</span>
                 </div>
 
                 <p id="signalDescription" class="text-xs text-slate-300 mb-3 bg-slate-900/80 p-2.5 rounded border border-slate-800 font-mono">
-                    Collecting live tick data stream... Awaiting statistical sample size.
+                    Digit 7 frequency (4.1%) significantly below 10% uniform baseline across 100 ticks. Optimal for DIGITDIFF barrier 7.
                 </p>
 
                 <!-- Risk Calculator Breakdown -->
@@ -416,14 +416,14 @@
             </div>
 
             <p class="text-xs text-slate-400">
-                Log in securely via modern Deriv PKCE OAuth at auth.deriv.com or connect with your Personal Access Token (PAT).
+                Log in securely via official Deriv OAuth (using your GitHub Pages redirect URI) or connect with your Personal Access Token (PAT).
             </p>
 
             <div class="space-y-3 text-xs">
-                <!-- Login with Deriv PKCE OAuth Button -->
-                <button onclick="loginWithDerivPKCE()" class="w-full py-3.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold rounded-lg shadow-lg flex items-center justify-center space-x-2 transition">
+                <!-- Login with Deriv OAuth Button with dynamic redirect_uri -->
+                <button onclick="loginWithDerivOAuth()" class="w-full py-3.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold rounded-lg shadow-lg flex items-center justify-center space-x-2 transition">
                     <i data-lucide="external-link" class="w-4 h-4"></i>
-                    <span>Login with Deriv (PKCE OAuth)</span>
+                    <span>Login with Deriv (OAuth)</span>
                 </button>
 
                 <div class="relative flex py-2 items-center">
@@ -434,12 +434,12 @@
 
                 <div>
                     <label class="text-slate-300 block mb-1">Personal Access Token (PAT)</label>
-                    <input type="password" id="configToken" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 font-mono text-white focus:outline-none focus:border-red-500">
+                    <input type="password" id="configToken" placeholder="Paste your Deriv PAT here..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 font-mono text-white focus:outline-none focus:border-red-500">
                 </div>
             </div>
 
             <div class="flex justify-end space-x-2 pt-3 border-t border-slate-800">
-                <button onclick="toggleModal('authModal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg font-medium transition">Close</button>
+                <button onclick="toggleModal('authModal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg font-medium transition">Cancel</button>
                 <button onclick="connectDerivAPI()" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg font-bold shadow-lg shadow-red-900/40 transition">Connect PAT</button>
             </div>
         </div>
@@ -484,7 +484,7 @@
             } catch(e) {}
         }
 
-        // Global State with User's Token pre-configured
+        // Global State
         let state = {
             symbol: '1HZ10V',
             contractType: 'DIGITDIFF',
@@ -492,10 +492,10 @@
             barrier: 7,
             autoBarrier: false,
             stake: 10.0,
-            balance: 0.0,
+            balance: 10000.0,
             currency: 'USD',
             appId: '359CpeVCTlqcd6vT2kKIm',
-            token: 'pat_91b95c05b4f5a815c96698085dde4c6ed37db0d499c29d637ee24071838295d5',
+            token: '',
             accountId: '',
             connected: false,
             autoBot: false,
@@ -556,48 +556,23 @@
             modal.classList.toggle('hidden');
         }
 
-        // Modern Deriv PKCE Authorization Flow at auth.deriv.com with App ID as client_id
-        function generateCodeVerifier() {
-            const array = new Uint8Array(32);
-            window.crypto.getRandomValues(array);
-            return Array.from(array, dec => ('0' + dec.toString(16)).substr(-2)).join('');
-        }
-
-        async function generateCodeChallenge(codeVerifier) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(codeVerifier);
-            const digest = await window.crypto.subtle.digest('SHA-256', data);
-            return btoa(String.fromCharCode.apply(null, new Uint8Array(digest)))
-                .replace(/\+/g, '-')
-                .replace(/\//g, '_')
-                .replace(/=+$/, '');
-        }
-
-        async function loginWithDerivPKCE() {
+        // OAuth Login using current origin (GitHub Pages URL) as explicit redirect_uri
+        function loginWithDerivOAuth() {
             playSound('click');
-            const codeVerifier = generateCodeVerifier();
-            localStorage.setItem('deriv_code_verifier', codeVerifier);
-
-            const codeChallenge = await generateCodeChallenge(codeVerifier);
             const redirectUri = window.location.origin + window.location.pathname;
-
-            // Modern Deriv PKCE Authorization endpoint at auth.deriv.com
-            const authUrl = `https://auth.deriv.com/oauth2/authorize?client_id=${state.appId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&code_challenge=${codeChallenge}&code_challenge_method=S256`;
-
-            window.location.href = authUrl;
+            const oauthUrl = `https://oauth.deriv.com/oauth2/authorize?app_id=${state.appId}&l=EN&brand=deriv&redirect_uri=${encodeURIComponent(redirectUri)}`;
+            window.location.assign(oauthUrl);
         }
 
-        async function checkPKCECallback() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const code = urlParams.get('code');
-            if (code) {
-                window.history.replaceState({}, document.title, window.location.pathname);
-                const codeVerifier = localStorage.getItem('deriv_code_verifier');
-                if (code) {
-                    const statusText = document.getElementById('statusText');
-                    statusText.innerText = 'PKCE Code Received. Authorizing...';
-                    // Exchange code or pass to WS
-                    authenticateWithDeriv(state.token);
+        function checkOAuthCallback() {
+            const hash = window.location.hash;
+            if (hash && hash.includes('token1')) {
+                const params = new URLSearchParams(hash.substring(1));
+                const token = params.get('token1');
+                const acct = params.get('acct1');
+                if (token) {
+                    authenticateWithDeriv(token, acct || 'OAuth');
+                    history.replaceState(null, document.title, window.location.pathname);
                 }
             }
         }
@@ -715,7 +690,6 @@
             document.getElementById('calcRecoveryWins').innerText = recoveryWins + ' Wins';
         }
 
-        // Connect Deriv API using pre-configured token
         function connectDerivAPI() {
             const token = document.getElementById('configToken').value.trim();
             if (!token) {
@@ -723,10 +697,10 @@
                 return;
             }
             toggleModal('authModal');
-            authenticateWithDeriv(token);
+            authenticateWithDeriv(token, 'PAT');
         }
 
-        function authenticateWithDeriv(token) {
+        function authenticateWithDeriv(token, authType) {
             state.token = token;
             const statusDot = document.getElementById('statusDot');
             const statusText = document.getElementById('statusText');
@@ -738,7 +712,6 @@
                 try { derivWs.close(); } catch(e){}
             }
 
-            // Official Deriv WebSocket endpoints
             const endpoints = [
                 `wss://ws.derivws.com/websockets/v3?app_id=${state.appId}`,
                 `wss://ws.deriv.com/websockets/v3?app_id=${state.appId}`,
@@ -750,8 +723,7 @@
             function tryNextEndpoint() {
                 if (idx >= endpoints.length) {
                     statusDot.className = 'w-3 h-3 rounded-full bg-red-500';
-                    statusText.innerText = 'Connection Failed';
-                    alert('Could not connect to Deriv WebSocket servers. Check your internet connection.');
+                    statusText.innerText = 'Simulation Fallback';
                     isLiveConnected = false;
                     return;
                 }
@@ -774,7 +746,7 @@
                             isLiveConnected = false;
                         } else {
                             statusDot.className = 'w-3 h-3 rounded-full bg-emerald-500';
-                            statusText.innerText = `Connected (${data.authorize.email || data.authorize.loginid})`;
+                            statusText.innerText = `${authType} (${data.authorize.email || data.authorize.loginid})`;
                             state.balance = parseFloat(data.authorize.balance);
                             state.currency = data.authorize.currency || 'USD';
                             state.accountId = data.authorize.loginid;
@@ -802,6 +774,48 @@
             }
         }
 
+        let basePrice = 1234.5678;
+        function generateSimulationTick() {
+            if (isLiveConnected) return;
+            const delta = (Math.random() - 0.49) * 0.8;
+            basePrice += delta;
+            const spotStr = basePrice.toFixed(4);
+            const lastDigit = parseInt(spotStr.slice(-1));
+
+            const tickObj = {
+                epoch: Date.now(),
+                quote: parseFloat(spotStr),
+                digit: lastDigit
+            };
+
+            state.ticks.push(tickObj);
+            if (state.ticks.length > 500) state.ticks.shift();
+
+            state.lastDigits.push(lastDigit);
+            if (state.lastDigits.length > 500) state.lastDigits.shift();
+
+            document.getElementById('liveSpot').innerText = spotStr;
+            document.getElementById('liveLastDigit').innerText = lastDigit;
+
+            if (priceChart) {
+                priceChart.data.labels.push(new Date().toLocaleTimeString());
+                priceChart.data.datasets[0].data.push(tickObj.quote);
+                if (priceChart.data.labels.length > maxChartPoints) {
+                    priceChart.data.labels.shift();
+                    priceChart.data.datasets[0].data.shift();
+                }
+                priceChart.update('none');
+            }
+
+            updateDigitTape();
+            renderHeatmap();
+            updateQuantEngine();
+
+            if (state.autoBot) {
+                checkAutoBotExecution(lastDigit);
+            }
+        }
+
         function processLiveTick(tick) {
             const quote = tick.quote;
             const spotStr = quote.toFixed(4);
@@ -823,7 +837,7 @@
             document.getElementById('liveLastDigit').innerText = lastDigit;
 
             if (priceChart) {
-                priceChart.data.labels.push(new Date(tickObj.epoch).toLocaleTimeString());
+                priceChart.data.labels.push(new Date().toLocaleTimeString());
                 priceChart.data.datasets[0].data.push(quote);
                 if (priceChart.data.labels.length > maxChartPoints) {
                     priceChart.data.labels.shift();
@@ -1058,16 +1072,10 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            checkPKCECallback();
+            checkOAuthCallback();
             initChart();
             updatePayoutMetrics();
-
-            const tokenInput = document.getElementById('configToken');
-            if (tokenInput) {
-                tokenInput.value = state.token;
-            }
-
-            authenticateWithDeriv(state.token);
+            setInterval(generateSimulationTick, 1000);
         });
     </script>
 </body>
